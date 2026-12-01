@@ -1,7 +1,7 @@
 
 package hu.nje.javaeloadas.request;
 
-import org.springframework.beans.factory.annotation.Value;
+import hu.nje.javaeloadas.config.ForexConfig;
 import org.springframework.stereotype.Component;
 
 import java.net.URI;
@@ -13,21 +13,10 @@ public class OandaPositionCloseRequest {
     private static final String PRACTICE_API =
             "https://api-fxpractice.oanda.com";
 
-    private final String apiUrl;
-    private final String apiToken;
-    private final String accountId;
+    private final String apiUrl = ForexConfig.API_URL;
+    private final String apiToken = ForexConfig.API_TOKEN;
+    private final String accountId = ForexConfig.ACCOUNT_ID;
 
-    public OandaPositionCloseRequest(
-            @Value("${oanda.api.url}") String apiUrl,
-            @Value("${oanda.api.token}") String apiToken,
-            @Value("${oanda.account.id}") String accountId) {
-
-        this.apiUrl = apiUrl;
-        this.apiToken = apiToken;
-        this.accountId = accountId;
-    }
-
-    // Ellenőrizzük, hogy kizárólag gyakorlószámlán dolgozunk
     private void ellenorizPracticeKornyezet() {
 
         if (!PRACTICE_API.equals(apiUrl)) {
@@ -37,7 +26,6 @@ public class OandaPositionCloseRequest {
         }
     }
 
-    // Meglévő funkció: Long vagy Short pozíció lezárása devizapár alapján
     public HttpRequest keszitPozicioZaras(
             String devizapar,
             String irany) {
@@ -80,8 +68,6 @@ public class OandaPositionCloseRequest {
                 .PUT(HttpRequest.BodyPublishers.ofString(jsonBody))
                 .build();
     }
-
-    // ÚJ FUNKCIÓ: konkrét ügylet lezárása tradeId alapján
     public HttpRequest keszitTradeZaras(long tradeId) {
 
         ellenorizPracticeKornyezet();
@@ -99,7 +85,6 @@ public class OandaPositionCloseRequest {
                 + tradeId
                 + "/close";
 
-        // Az ALL minden egységet lezár az adott ügyletből
         String jsonBody = "{\"units\":\"ALL\"}";
 
         return HttpRequest.newBuilder()

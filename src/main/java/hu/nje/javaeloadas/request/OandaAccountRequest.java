@@ -1,6 +1,6 @@
 package hu.nje.javaeloadas.request;
 
-import org.springframework.beans.factory.annotation.Value;
+import hu.nje.javaeloadas.config.ForexConfig;
 import org.springframework.stereotype.Component;
 
 import java.net.URI;
@@ -9,19 +9,10 @@ import java.net.http.HttpRequest;
 @Component
 public class OandaAccountRequest {
 
-    private final String apiUrl;
-    private final String apiToken;
-    private final String accountId;
+    private final String apiUrl = ForexConfig.API_URL;
+    private final String apiToken = ForexConfig.API_TOKEN;
+    private final String accountId = ForexConfig.ACCOUNT_ID;
 
-    public OandaAccountRequest(
-            @Value("${oanda.api.url}") String apiUrl,
-            @Value("${oanda.api.token}") String apiToken,
-            @Value("${oanda.account.id}") String accountId) {
-
-        this.apiUrl = apiUrl;
-        this.apiToken = apiToken;
-        this.accountId = accountId;
-    }
 
     // Gyakorló számlák listájának lekérdezése
     public HttpRequest keszitSzamlaKeres() {

@@ -1,7 +1,7 @@
 
 package hu.nje.javaeloadas.request;
 
-import org.springframework.beans.factory.annotation.Value;
+import hu.nje.javaeloadas.config.ForexConfig;
 import org.springframework.stereotype.Component;
 
 import java.net.URI;
@@ -14,16 +14,8 @@ public class OandaHistoryRequest {
     private static final Set<String> ENGEDÉLYEZETT_GRANULARITY =
             Set.of("M15", "H1", "H4", "D", "W");
 
-    private final String apiUrl;
-    private final String apiToken;
-
-    public OandaHistoryRequest(
-            @Value("${oanda.api.url}") String apiUrl,
-            @Value("${oanda.api.token}") String apiToken) {
-
-        this.apiUrl = apiUrl;
-        this.apiToken = apiToken;
-    }
+    private final String apiUrl = ForexConfig.API_URL;
+    private final String apiToken = ForexConfig.API_TOKEN;
 
     public HttpRequest keszitTortenelmiKeres(
             String devizapar,

@@ -1,7 +1,7 @@
 
 package hu.nje.javaeloadas.request;
 
-import org.springframework.beans.factory.annotation.Value;
+import hu.nje.javaeloadas.config.ForexConfig;
 import org.springframework.stereotype.Component;
 
 import java.net.URI;
@@ -10,27 +10,14 @@ import java.net.http.HttpRequest;
 @Component
 public class OandaOrderRequest {
 
-    private final String apiUrl;
-    private final String apiToken;
-    private final String accountId;
+    private final String apiUrl = ForexConfig.API_URL;
+    private final String apiToken = ForexConfig.API_TOKEN;
+    private final String accountId = ForexConfig.ACCOUNT_ID;
 
-    // Konstruktor - konfigurációs értékek beolvasása
-    public OandaOrderRequest(
-            @Value("${oanda.api.url}") String apiUrl,
-            @Value("${oanda.api.token}") String apiToken,
-            @Value("${oanda.account.id}") String accountId) {
-
-        this.apiUrl = apiUrl;
-        this.apiToken = apiToken;
-        this.accountId = accountId;
-    }
-
-    // Piaci megbízás HTTP-kérésének összeállítása
     public HttpRequest keszitPiaciMegbizas(
             String devizapar,
             int units) {
 
-        // Devizapár ellenőrzése
         if (devizapar == null ||
                 !devizapar.matches("[A-Z]{3}_[A-Z]{3}")) {
 
@@ -39,20 +26,17 @@ public class OandaOrderRequest {
             );
         }
 
-        // Egységek számának ellenőrzése
         if (units == 0) {
             throw new IllegalArgumentException(
                     "A kereskedési egységek száma nem lehet nulla."
             );
         }
 
-        // OANDA REST API végpont
         String url = apiUrl
                 + "/v3/accounts/"
                 + accountId
                 + "/orders";
 
-        // Piaci megbízás JSON-törzse
         String jsonBody = """
                 {
                     "order": {
@@ -65,7 +49,6 @@ public class OandaOrderRequest {
                 }
                 """.formatted(devizapar, units);
 
-        // HTTP POST-kérés összeállítása
         return HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .header("Authorization", "Bearer " + apiToken)

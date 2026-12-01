@@ -2,7 +2,7 @@
 package hu.nje.javaeloadas.service;
 
 import hu.nje.javaeloadas.request.OandaOrderRequest;
-import org.springframework.beans.factory.annotation.Value;
+import hu.nje.javaeloadas.config.ForexConfig;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -17,11 +17,10 @@ public class OandaOrderService {
     private final HttpClient httpClient;
 
     public OandaOrderService(
-            OandaOrderRequest oandaOrderRequest,
-            @Value("${oanda.api.url}") String apiUrl) {
+            OandaOrderRequest oandaOrderRequest) {
 
         // Kizárólag az OANDA gyakorló API használható
-        if (!"https://api-fxpractice.oanda.com".equals(apiUrl)) {
+        if (!"https://api-fxpractice.oanda.com".equals(ForexConfig.API_URL)) {
             throw new IllegalStateException(
                     "Kereskedési művelet csak OANDA Practice API-val engedélyezett."
             );

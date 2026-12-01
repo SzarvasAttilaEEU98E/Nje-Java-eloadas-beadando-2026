@@ -3,7 +3,7 @@ package hu.nje.javaeloadas.service;
 
 import hu.nje.javaeloadas.request.OandaPositionCloseRequest;
 
-import org.springframework.beans.factory.annotation.Value;
+import hu.nje.javaeloadas.config.ForexConfig;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -19,15 +19,13 @@ public class OandaPositionCloseService {
 
     private final OandaPositionCloseRequest oandaPositionCloseRequest;
     private final HttpClient httpClient;
-    private final String apiUrl;
+    private final String apiUrl = ForexConfig.API_URL;
 
     // Konstruktor - Dependency Injection
     public OandaPositionCloseService(
-            OandaPositionCloseRequest oandaPositionCloseRequest,
-            @Value("${oanda.api.url}") String apiUrl) {
+            OandaPositionCloseRequest oandaPositionCloseRequest) {
 
         this.oandaPositionCloseRequest = oandaPositionCloseRequest;
-        this.apiUrl = apiUrl;
         this.httpClient = HttpClient.newHttpClient();
     }
 
